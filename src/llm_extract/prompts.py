@@ -71,3 +71,13 @@ def build_messages(text: str) -> list[dict[str, str]]:
 def build_target(record: InquiryRecord) -> str:
     """训练监督信号：紧凑 JSON，ensure_ascii=False 保证中文不被转义。"""
     return json.dumps(record.to_target_json(), ensure_ascii=False, separators=(",", ":"))
+
+
+def encode_pair(tokenizer, text: str, target: str) -> tuple[list[int], list[int]]:
+    """Use the actual inference prefix and a complete, separately supervised answer."""
+    prefix = tokenizer.apply_chat_template(
+        build_messages(text), tokenize=False, add_generation_prompt=True
+    )
+    prompt_ids = tokenizer(prefix, add_special_tokens=False)["input_ids"]
+    answer_ids = tokenizer(target, add_special_tokens=False)["input_ids"]
+    return prompt_ids, [*answer_ids, tokenizer.eos_token_id]

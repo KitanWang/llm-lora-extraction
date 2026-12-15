@@ -27,6 +27,7 @@ from tqdm import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 from llm_extract.evaluate.metrics import evaluate_one, summarize
+from llm_extract.evaluate.verify import verify_output
 from llm_extract.prompts import build_messages
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -116,6 +117,7 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--load-in-4bit", action="store_true", help="显存不够时用 4bit 加载基座")
+    ap.add_argument("--verify", action="store_true", help="Also score source-verified outputs")
     args = ap.parse_args()
 
     rows = load_jsonl(ROOT / args.dataset if not args.dataset.is_absolute() else args.dataset)
@@ -141,6 +143,13 @@ def main() -> None:
         records.append(evaluate_one(i, raw, gold, row.get("template_family", "")))
 
     summary = summarize(records)
+    verified = []
+    if args.verify:
+        verified = [verify_output(row["text"], pred) for row, pred in zip(rows, preds, strict=True)]
+        summary["verified"] = summarize([
+            evaluate_one(r.idx, raw, r.gold, r.template_family)
+            for r, (raw, _) in zip(records, verified, strict=True)
+        ])
     summary["tag"] = args.tag
     summary["model"] = args.model
     summary["adapter"] = args.adapter
@@ -164,6 +173,8 @@ def main() -> None:
                 "schema_error": r.schema_error,
                 "field_correct": r.field_correct,
                 "exact_match": r.exact_match,
+                **({"verified_output": verified[r.idx][0], "changes": verified[r.idx][1]}
+                   if args.verify else {}),
             }, ensure_ascii=False) + "\n")
 
     summary_path = (ROOT / args.summary_out if args.summary_out

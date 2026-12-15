@@ -29,7 +29,7 @@ from transformers import (
     TrainingArguments,
 )
 
-from llm_extract.prompts import build_messages, build_target, build_user_prompt, SYSTEM_PROMPT
+from llm_extract.prompts import build_target, encode_pair
 from llm_extract.schema import InquiryRecord
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -127,28 +127,14 @@ def build_supervised_example(
     max_seq_length: int,
 ) -> dict[str, list[int]]:
     """把 (输入文本, 目标 JSON) 编码成 input_ids / labels，并把 prompt 段 mask 掉。"""
-    messages = build_messages(text)
-
-    # prompt：走 chat template 并追加 assistant 起始标记
-    prompt_text = tokenizer.apply_chat_template(
-        messages, tokenize=False, add_generation_prompt=True
-    )
-    # 完整序列：prompt + 答案 + eos
-    full_text = prompt_text + target_json + tokenizer.eos_token
-
-    prompt_ids = tokenizer(prompt_text, add_special_tokens=False)["input_ids"]
-    full = tokenizer(full_text, add_special_tokens=False, truncation=True,
-                     max_length=max_seq_length)
-    input_ids = full["input_ids"]
-    labels = list(input_ids)
-    n_prompt = min(len(prompt_ids), len(input_ids))
-    for i in range(n_prompt):
-        labels[i] = IGNORE_INDEX
-
-    # 极端情况：答案被截断光了 → 这条样本没有监督信号，跳过
-    if all(l == IGNORE_INDEX for l in labels):
+    prompt, answer = encode_pair(tokenizer, text, target_json)
+    if len(prompt) + len(answer) > max_seq_length:
         return {"input_ids": [], "attention_mask": [], "labels": []}
-    return {"input_ids": input_ids, "attention_mask": full["attention_mask"], "labels": labels}
+    return {
+        "input_ids": prompt + answer,
+        "attention_mask": [1] * (len(prompt) + len(answer)),
+        "labels": [IGNORE_INDEX] * len(prompt) + answer,
+    }
 
 
 def make_dataset(tokenizer, rows: list[dict[str, Any]], max_seq_length: int) -> Dataset:
@@ -162,6 +148,8 @@ def make_dataset(tokenizer, rows: list[dict[str, Any]], max_seq_length: int) -> 
             skipped += 1
     if skipped:
         print(f"[warn] {skipped} 条样本因超长被丢弃")
+    if not encoded:
+        raise ValueError("No complete training examples fit max_seq_length")
     return Dataset.from_list(encoded)
 
 
@@ -177,8 +165,7 @@ class SupervisedCollator:
         而答案（目标 JSON）只有 ~80 个 token —— 也就是说 **90% 以上的 logits 算完就扔**。
 
         `logits_to_keep=K` 让 lm_head 只对最后 K 个位置做投影，显存直接降一个数量级。
-        实测（tests/test_training.py::test_logits_to_keep_matches_full_loss）
-        与完整计算相比 loss **逐位相同**，不是近似。
+        See test_logits_to_keep_matches_full_loss for loss and gradient parity.
     """
 
     def __init__(self, tokenizer, use_logits_to_keep: bool = True):
@@ -298,6 +285,10 @@ def load_model_and_tokenizer(cfg: TrainConfig):
 
 
 def count_parameters(model) -> dict[str, int]:
+    # PEFT accounts for packed 4-bit parameters in the logical parameter count.
+    if hasattr(model, "get_nb_trainable_parameters"):
+        trainable, total = model.get_nb_trainable_parameters()
+        return {"total": total, "trainable": trainable}
     total = sum(p.numel() for p in model.parameters())
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     return {"total": total, "trainable": trainable}
@@ -341,6 +332,9 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"=== 加载模型 {cfg.model_name_or_path}（4bit={cfg.load_in_4bit}）===")
+    from transformers import set_seed
+
+    set_seed(cfg.seed)
     model, tokenizer = load_model_and_tokenizer(cfg)
     params = count_parameters(model)
     ratio = params["trainable"] / params["total"] * 100

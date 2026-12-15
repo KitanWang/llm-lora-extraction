@@ -7,7 +7,7 @@ train_file: data/processed/train.jsonl
 val_file: data/processed/val.jsonl
 output_dir: outputs/qwen25-1.5b-lora
 
-max_seq_length: 832   # 全量实测最长 796 token，832 可 100% 覆盖
+max_seq_length: 832   # Includes the chat template, answer and EOS.
 per_device_train_batch_size: 4
 per_device_eval_batch_size: 4
 gradient_accumulation_steps: 4          # 等效 batch size = 16

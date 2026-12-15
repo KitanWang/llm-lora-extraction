@@ -1,12 +1,12 @@
-# LLM 微调与评测对比实验 —— 中文采购询价结构化抽取
+# 中文采购询价抽取 | QLoRA for Chinese procurement inquiries
 
-> 一个**可复现**的 LoRA / QLoRA 微调实验：把「一段中文业务文本」抽成「固定结构的 JSON」，
-> 并给出**基座模型 vs 微调后**在同一评测集上的逐字段对比。
->
-> 本仓库的目标不是刷某个榜单，而是把三件事讲清楚并可复现：
-> **① 数据是怎么造的？② 训练是怎么做的？③ 提升是怎么量出来的？**
+输入一段询价，提取九个字段。项目包含指令数据构建、单卡微调、逐条评测和可选的原文校验。
 
----
+**2026 年 12 月复核** · [中英报告与复现步骤](reports/REPLAY.md) · [逐条回放](reports/replay.json) · [独立规则检查](reports/checks.json)
+
+同一批 350 条合成询价，7B 基座有 68 条九项全部正确，微调后为 323 条。针对数量换算和相对交期加入校验后，回放旧预测有 337 条全对。规则修正 15 条，按历史标签新增 1 条错误。新版数据修复了 47 条数量表述，尚未据此重新训练 7B。
+
+The model extracts nine fields from Chinese procurement inquiries. On 350 synthetic examples, the original 7B adapter got 323 records right. Source checks raised this to 337 in a retrospective replay. [Reproduce the audit](reports/REPLAY.md) without model weights. The rules were informed by prior errors. Production accuracy remains unknown.
 
 ## 1. 任务定义
 
@@ -44,7 +44,7 @@
 
 ## 2. 硬件与本机选型结论
 
-本机实测（`uv run python scripts/check_env.py` 可一键复现）：
+本机实测（`venv/bin/python scripts/check_env.py` 可一键复现）：
 
 | 项 | 配置 |
 | :--- | :--- |
@@ -54,14 +54,13 @@
 
 **选型结论**：
 
-| 模型 | 方案 | 显存占用 | 是否采用 |
-| :--- | :--- | :--- | :--- |
-| Qwen2.5-0.5B-Instruct | LoRA bf16 | ~2 GB | 冒烟测试 |
+
+
 | 模型 | 方案 | **实测**训练峰值 | 是否采用 |
 | :--- | :--- | :--- | :--- |
 | Qwen2.5-0.5B-Instruct | LoRA bf16 | 3.60 GiB | 冒烟测试 |
 | **Qwen2.5-1.5B-Instruct** | **LoRA bf16，不量化** | **5.41 GiB** | ✅ 主对照（无量化误差，对比最干净） |
-| **Qwen2.5-7B-Instruct** | **QLoRA NF4 4bit** | **6.04 GiB** | ✅ 冲 7B 级别 |
+| **Qwen2.5-7B-Instruct** | **QLoRA NF4 4bit** | **7.16 GiB** | 完整训练峰值，单步探测为 6.04 GiB |
 | Qwen2.5-14B / 32B | — | >8 GB | ❌ 显存不足 |
 
 > **为什么是 Qwen2.5**：中文能力在同尺寸开源模型里第一梯队；0.5B/1.5B/7B 同一家族
@@ -70,7 +69,7 @@
 > **为什么 1.5B 不量化**：LoRA 对比实验里，量化误差会混进"微调带来的收益"里，
 > 主对照用 bf16 可以把变量控制到只剩"有没有微调"。
 > **7B 走 QLoRA** 则是为了验证「单张 8 GB 消费级显卡也能微调 7B」这一可行性边界
-> —— 实测可训练参数占比 **0.92%**。
+> —— 训练了 **40,370,176** 个参数。
 
 ### 2.1 8 GB 显存训 7B 的三个关键优化
 
@@ -111,7 +110,7 @@ uv pip install --python venv/bin/python -r requirements.txt
 uv pip install --python venv/bin/python -e . --no-deps
 
 # ④ 自检
-uv run --python venv/bin/python python scripts/check_env.py
+venv/bin/python scripts/check_env.py
 ```
 
 ---
@@ -120,29 +119,25 @@ uv run --python venv/bin/python python scripts/check_env.py
 
 ```bash
 # 1) 合成 + 清洗 + 切分（默认 3000 条，产出 train/val/test_iid/test_ood）
-uv run python -m llm_extract.data.pipeline --n 3000 --tokenizer Qwen/Qwen2.5-1.5B-Instruct
+venv/bin/python -m llm_extract.data.pipeline --n 3000 --max-tokens 832 --tokenizer Qwen/Qwen2.5-1.5B-Instruct
 
 # 2) 冒烟测试：60 步跑通全链路
-uv run python -m llm_extract.train.sft --config configs/smoke.yaml --max-steps 60
+venv/bin/python -m llm_extract.train.sft --config configs/smoke.yaml --max-steps 60
 
 # 3) 正式训练
-uv run python -m llm_extract.train.sft --config configs/qwen25-1.5b-lora.yaml   # LoRA  bf16
-uv run python -m llm_extract.train.sft --config configs/qwen25-7b-qlora.yaml    # QLoRA NF4
+venv/bin/python -m llm_extract.train.sft --config configs/qwen25-1.5b-lora.yaml   # LoRA  bf16
+venv/bin/python -m llm_extract.train.sft --config configs/qwen25-7b-qlora.yaml    # QLoRA NF4
 
-# 4) 评测：基座零样本 vs 微调后，IID 与 OOD 各一遍
-uv run python -m llm_extract.evaluate.run_eval \
-  --model Qwen/Qwen2.5-1.5B-Instruct --dataset data/processed/test_iid.jsonl \
-  --tag base_iid --out reports/preds/base_iid.jsonl
+# 4) 评测并分别报告原始与校验后结果，保留历史存档
+bash scripts/run_all_experiments.sh 1.5b
+bash scripts/run_all_experiments.sh 7b-eval
+bash scripts/run_all_experiments.sh report
 
-uv run python -m llm_extract.evaluate.run_eval \
-  --model Qwen/Qwen2.5-1.5B-Instruct --adapter outputs/qwen25-1.5b-lora/final_adapter \
-  --dataset data/processed/test_iid.jsonl --tag lora_iid --out reports/preds/lora_iid.jsonl
-
-# 5) 汇总报告（读 reports/summary_*.json → reports/RESULTS.md）
-uv run python scripts/make_report.py
+# 5) 无需权重即可复核历史预测
+venv/bin/python -m llm_extract.evaluate.replay --out outputs/replay.json
 
 # 6) 测试
-uv run python -m pytest tests/ -v
+venv/bin/python -m pytest tests/ -v
 ```
 
 ---
@@ -214,21 +209,11 @@ labels:     -100 -100 -100 ... -100 -100 -100 ... -100 -100 -100      {"customer
 **只对答案算 loss，不对题目算 loss** —— 这是 SFT 与"继续预训练"的本质区别，
 也是本项目在实现上最容易出错的地方。
 
-### 6.4 QLoRA：三个必须做对的细节
+### 6.4 QLoRA 与解码
 
-1. **`prepare_model_for_kbit_training`**：把 LayerNorm 等模块升到 fp32 并开启输入梯度，
-   否则梯度传不进 4bit 主干，loss 不会下降（最常见的"训了个寂寞"）。
-2. **`paged_adamw_8bit`**：优化器状态分页到 CPU，8 GB 卡上 7B 训练不 OOM 的关键。
-3. **梯度检查点 + `use_reentrant=False`**：用时间换显存；`use_reentrant=True`
-   在 PEFT + 4bit 组合下会有梯度告警甚至不生效。
+7B 在 8 GB 显卡上使用 NF4、分页优化器和非重入梯度检查点。低显存配置跳过非量化层整体升精度的步骤。评测关闭采样，固定提示和贪心解码。解码过程仍可能受到硬件和算子差异的影响。
 
-### 6.5 评测：为什么必须贪心解码
-
-采样解码（`do_sample=True`）会让同一模型两次评测结果不同，
-"提升 30 个百分点"这种结论就站不住脚。本项目统一 `do_sample=False`，
-保证任何人跑出来的数都一样。
-
-### 6.6 指标：不只看"抽对多少"
+### 6.5 指标
 
 | 指标 | 为什么需要它 |
 | :--- | :--- |
@@ -242,7 +227,7 @@ labels:     -100 -100 -100 ... -100 -100 -100 ... -100 -100 -100      {"customer
 
 ---
 
-## 7. 结果
+## 7. 原始实验结果 | Archived model results
 
 完整表格见 [`reports/RESULTS.md`](reports/RESULTS.md)（由 `scripts/make_report.py` 自动生成），
 分析与工程记录见 [`reports/EXPERIMENT_REPORT.md`](reports/EXPERIMENT_REPORT.md)。
@@ -256,30 +241,29 @@ labels:     -100 -100 -100 ... -100 -100 -100 ... -100 -100 -100      {"customer
 | **Qwen2.5-7B** | IID | 22.5% | **93.0%** | +70.5 pp |
 | **Qwen2.5-7B** | OOD | 15.3% | **91.3%** | +76.0 pp |
 
-**三个关键发现**：
+**结果解读**
 
-1. **幻觉率归零**：7B 基座在「单价」字段漏抽率高达 **79.8%**（正文有值却判 null），
-   微调后降到 **0.0%**。客户名、数量、交付日期、付款条件、联系电话同样全部归零。
-2. **泛化差距随规模收窄**：在**训练中完全未出现过**的两种文体上，1.5B 掉 6.8 pp，
-   7B 仅掉 **1.7 pp**（91.3%）——说明学到的是抽取能力，而非句式模板记忆。
-3. **难点在语义不在格式**：基座 JSON 合法率已是 100%，但全字段准确率仅 12.5%/22.5%；
-   Schema 合规率 60.5%（1.5B）/ 93.3%（7B）。差距全部来自语义理解。
+1. 7B 基座在同类样本中漏掉了 146 个已给单价中的 114 个，微调后为 0 个。两组共 364 个标注为空的字段中，基座误填 6 次，微调后观察到 0 次。两类错误分开统计。
+2. 7B 微调模型在同类与留出文体上的整条正确率相差约 1.7 个百分点。两组共用合成器，仍需真实业务数据验证。
+3. 旧评分允许不可能的日历日期。更严格的日期校验使微调 7B 的同类结构合规率变为 99.0%，整条正确率仍为 93.0%。
 
 **剩余短板**（如实记录，非微调可轻易解决）：
 
 | 字段 | 错误率(IID/OOD) | 表现 |
 | :--- | ---: | :--- |
 | 交付日期 | 5.0% / 6.0% | 「发件日期 10/26，希望 72 天内交货」跨月运算错 12~20 天 |
-| 数量 | 2.0% / 2.7% | 「1千件」换算不稳（答 1500/1200），受「上批 800 只」干扰 |
+| 数量 | 2.0% / 2.7% | 「1千件」换算不稳，旧合成器还将部分 1200 和 1500 写成 1 千 |
 
 **成本**：
 
 | 实验 | 方案 | 可训练参数 | 占比 | 峰值显存 | 训练耗时 |
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | Qwen2.5-1.5B | LoRA (bf16) | 18.5 M | 1.182% | 5.41 GiB | 32.7 min |
-| **Qwen2.5-7B** | **QLoRA (NF4)** | 40.4 M | **0.919%** | **7.16 GiB** | 108.1 min |
+| **Qwen2.5-7B** | **QLoRA (NF4)** | 40.4 M | 见注 | **7.16 GiB** | 108.1 min |
 
 ---
+
+> 注：历史 7B 日志直接统计了打包后的 4 位张量元素数，比例分母与逻辑参数量不同。新版改用 PEFT 接口。
 
 ## 8. 局限性
 

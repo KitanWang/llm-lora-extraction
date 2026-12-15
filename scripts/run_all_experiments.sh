@@ -9,8 +9,9 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 PY="$ROOT/venv/bin/python"
-LOG="$ROOT/reports/run_all.log"
-mkdir -p "$ROOT/reports/preds"
+export LLM_REPORTS="$ROOT/outputs/eval_v2"
+LOG="$LLM_REPORTS/run_all.log"
+mkdir -p "$LLM_REPORTS/preds"
 
 log() { echo "[$(date '+%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 
@@ -18,7 +19,7 @@ run_eval() {
   local model="$1" adapter="$2" dataset="$3" tag="$4" bs="$5" extra="${6:-}"
   # 幂等：已有汇总结果则跳过。7B 单组评测约 30 分钟，断点续跑时必须能跳过
   # 已完成的组，否则每次重跑都要从头再来（这个坑踩过一次）。
-  if [ -f "reports/summary_$tag.json" ] && [ "${FORCE:-0}" != "1" ]; then
+  if [ -f "$LLM_REPORTS/summary_$tag.json" ] && [ "${FORCE:-0}" != "1" ]; then
     log "跳过 $tag（已有结果；FORCE=1 可强制重跑）"
     return 0
   fi
@@ -26,7 +27,8 @@ run_eval() {
   $PY -m llm_extract.evaluate.run_eval \
       --model "$model" ${adapter:+--adapter "$adapter"} \
       --dataset "$dataset" --tag "$tag" \
-      --out "reports/preds/$tag.jsonl" --batch-size "$bs" $extra \
+      --summary-out "$LLM_REPORTS/summary_$tag.json" --verify \
+      --out "$LLM_REPORTS/preds/$tag.jsonl" --batch-size "$bs" $extra \
       >> "$LOG" 2>&1
   local rc=$?
   if [ $rc -ne 0 ]; then log "❌ $tag 失败 (exit $rc)"; else log "✅ $tag 完成"; fi

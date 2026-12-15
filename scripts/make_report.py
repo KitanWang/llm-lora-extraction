@@ -18,11 +18,12 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORTS = ROOT / "reports"
+REPORTS = Path(os.environ.get("LLM_REPORTS", ROOT / "reports"))
 
 FIELD_ORDER = [
     "customer_name", "product_model", "quantity", "unit_price", "currency",
@@ -99,6 +100,15 @@ def main() -> None:
                 add(f"| Qwen2.5-{m.upper()} | {split.upper()} | {name} | {pct(s['json_valid_rate'])} | "
                     f"{pct(s['schema_valid_rate'])} | **{pct(s['exact_match_rate'])}** | "
                     f"{pct(avg_field_acc(s))} |")
+
+    verified = [s for s in sums.values() if "verified" in s]
+    if verified:
+        add("\n### Source verification | 原文校验\n")
+        add("| Run | Rows | Raw exact | Verified exact |")
+        add("| --- | ---: | ---: | ---: |")
+        for s in verified:
+            add(f"| {s['tag']} | {s['n']} | {pct(s['exact_match_rate'])} | "
+                f"{pct(s['verified']['exact_match_rate'])} |")
 
     # ── 提升幅度 ──
     add("\n### 微调带来的绝对提升\n")

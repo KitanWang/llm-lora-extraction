@@ -1,0 +1,55 @@
+{
+  "original_split_checks": {
+    "iid_exact_indices": 200,
+    "ood_token_ranks": 150,
+    "ood_cutoff": 696,
+    "ood_tied_rows_replaced_by_stable_sort": 2
+  },
+  "v2_training_budget": {
+    "rows": 1590,
+    "max_tokens": 810,
+    "above_768": 4,
+    "above_832": 0
+  },
+  "synthetic_rule_probes": {
+    "17": {
+      "rows": 3000,
+      "quantity": {
+        "non_null": 2713,
+        "triggered": 2437,
+        "correct": 2437
+      },
+      "delivery_date": {
+        "non_null": 2502,
+        "triggered": 474,
+        "correct": 474
+      }
+    },
+    "73": {
+      "rows": 3000,
+      "quantity": {
+        "non_null": 2674,
+        "triggered": 2427,
+        "correct": 2427
+      },
+      "delivery_date": {
+        "non_null": 2474,
+        "triggered": 448,
+        "correct": 448
+      }
+    },
+    "20261215": {
+      "rows": 3000,
+      "quantity": {
+        "non_null": 2683,
+        "triggered": 2446,
+        "correct": 2446
+      },
+      "delivery_date": {
+        "non_null": 2484,
+        "triggered": 449,
+        "correct": 449
+      }
+    }
+  }
+}

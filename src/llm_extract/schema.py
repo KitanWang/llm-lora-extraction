@@ -9,6 +9,7 @@ schema 是数据合成、训练、评测三处的唯一事实来源（single sou
 from __future__ import annotations
 
 import re
+from datetime import date
 from enum import Enum
 from typing import Any
 
@@ -72,6 +73,7 @@ class InquiryRecord(BaseModel):
             return None
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
             raise ValueError(f"delivery_date 必须为 YYYY-MM-DD，得到 {v!r}")
+        date.fromisoformat(v)
         return v
 
     @field_validator("contact_phone")

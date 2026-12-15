@@ -95,6 +95,7 @@ class SynthConfig:
     exact_dup_rate: float = 0.06    # 完全重复（转发/重复投递）
     near_dup_rate: float = 0.09     # 近重复（同需求重复录入，仅语序不同）
     long_doc_rate: float = 0.06     # 超长（邮件尾部带历史回复线程）
+    legacy_quantities: bool = False  # Only for reproducing the archived v1 texts.
 
 
 # ──────────────────────────────────────────────────────────────────
@@ -127,7 +128,7 @@ def gen_phone(rng: random.Random) -> str:
     return gen_mobile(rng) if rng.random() < 0.7 else gen_landline(rng)
 
 
-def fmt_quantity(rng: random.Random, n: int, unit: str) -> str:
+def fmt_quantity(rng: random.Random, n: int, unit: str, *, legacy: bool = False) -> str:
     """数量有多种中文写法，模型不能只会读阿拉伯数字。"""
     style = rng.random()
     if style < 0.55:
@@ -138,7 +139,11 @@ def fmt_quantity(rng: random.Random, n: int, unit: str) -> str:
         wan = n / 10000
         return f"{wan:g}万{unit}"
     if n >= 1000:
-        return f"{n // 1000}千{unit}"
+        if legacy:
+            return f"{n // 1000}千{unit}"
+        whole, remainder = divmod(n, 1000)
+        fraction = f".{remainder:03d}".rstrip("0") if remainder else ""
+        return f"{whole}{fraction}千{unit}"
     return f"{n} {unit}"
 
 
@@ -306,7 +311,8 @@ class SampleBuilder:
             self.add("quantity_hint", "数量还没最终定，先按你们的起订量报。")
             self.values["quantity"] = None
             return
-        self.add("quantity", f"数量 {fmt_quantity(self.rng, n, unit)}，先按这个报。")
+        amount = fmt_quantity(self.rng, n, unit, legacy=self.cfg.legacy_quantities)
+        self.add("quantity", f"数量 {amount}，先按这个报。")
         self.values["quantity"] = n
         self.values["_unit"] = unit
 

@@ -1,0 +1,2176 @@
+{
+  "pool_size": 3000,
+  "quantity_texts_updated": 47,
+  "iid": {
+    "quantity_conflict_indices": [
+      66
+    ],
+    "base_1.5b": {
+      "n": 200,
+      "raw_hits": 25,
+      "verified_hits": 31,
+      "raw_schema": 121,
+      "verified_schema": 121,
+      "raw_false_fills": 96,
+      "gold_nulls": 235,
+      "fixed": [
+        20,
+        68,
+        82,
+        132,
+        138,
+        173
+      ],
+      "regressed": [],
+      "remaining_errors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        80,
+        81,
+        83,
+        84,
+        87,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        134,
+        135,
+        137,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        158,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        172,
+        174,
+        175,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "edits": [
+        {
+          "idx": 13,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-03",
+              "after": "2025-07-17"
+            }
+          }
+        },
+        {
+          "idx": 15,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-07",
+              "after": "2025-04-23"
+            }
+          }
+        },
+        {
+          "idx": 20,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-12",
+              "after": "2025-08-06"
+            }
+          }
+        },
+        {
+          "idx": 24,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-01-26",
+              "after": "2025-03-12"
+            }
+          }
+        },
+        {
+          "idx": 27,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-17",
+              "after": "2025-08-29"
+            }
+          }
+        },
+        {
+          "idx": 34,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-28",
+              "after": "2025-07-14"
+            },
+            "quantity": {
+              "before": 12000,
+              "after": 1200
+            }
+          }
+        },
+        {
+          "idx": 35,
+          "changes": {
+            "quantity": {
+              "before": 15000,
+              "after": 1500
+            }
+          }
+        },
+        {
+          "idx": 48,
+          "changes": {
+            "quantity": {
+              "before": 1,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 61,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-05",
+              "after": "2025-06-25"
+            }
+          }
+        },
+        {
+          "idx": 66,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-27",
+              "after": "2025-08-05"
+            }
+          }
+        },
+        {
+          "idx": 68,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-02-26",
+              "after": "2025-02-12"
+            }
+          }
+        },
+        {
+          "idx": 70,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-09-14",
+              "after": "2025-10-17"
+            }
+          }
+        },
+        {
+          "idx": 74,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-14",
+              "after": "2025-02-07"
+            }
+          }
+        },
+        {
+          "idx": 78,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-08",
+              "after": "2025-07-29"
+            }
+          }
+        },
+        {
+          "idx": 82,
+          "changes": {
+            "quantity": {
+              "before": 1000,
+              "after": 10000
+            }
+          }
+        },
+        {
+          "idx": 83,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-09-24",
+              "after": "2025-11-23"
+            }
+          }
+        },
+        {
+          "idx": 95,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-19",
+              "after": "2025-07-08"
+            }
+          }
+        },
+        {
+          "idx": 100,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-11",
+              "after": "2025-05-21"
+            }
+          }
+        },
+        {
+          "idx": 103,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-19",
+              "after": "2025-05-31"
+            }
+          }
+        },
+        {
+          "idx": 109,
+          "changes": {
+            "quantity": {
+              "before": 1000,
+              "after": 10000
+            }
+          }
+        },
+        {
+          "idx": 110,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-23",
+              "after": "2025-06-27"
+            }
+          }
+        },
+        {
+          "idx": 113,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-06",
+              "after": "2025-04-20"
+            }
+          }
+        },
+        {
+          "idx": 125,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-11-12",
+              "after": "2025-10-06"
+            }
+          }
+        },
+        {
+          "idx": 132,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-22",
+              "after": "2025-09-20"
+            }
+          }
+        },
+        {
+          "idx": 138,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-01",
+              "after": "2025-09-01"
+            }
+          }
+        },
+        {
+          "idx": 140,
+          "changes": {
+            "quantity": {
+              "before": 1000,
+              "after": 10000
+            }
+          }
+        },
+        {
+          "idx": 143,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-23",
+              "after": "2025-03-17"
+            }
+          }
+        },
+        {
+          "idx": 158,
+          "changes": {
+            "quantity": {
+              "before": 1000,
+              "after": 1500
+            }
+          }
+        },
+        {
+          "idx": 161,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-26",
+              "after": "2025-08-07"
+            }
+          }
+        },
+        {
+          "idx": 173,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-18",
+              "after": "2025-09-17"
+            }
+          }
+        },
+        {
+          "idx": 184,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-28",
+              "after": "2025-05-21"
+            }
+          }
+        },
+        {
+          "idx": 190,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-01",
+              "after": "2025-09-24"
+            }
+          }
+        },
+        {
+          "idx": 192,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-22",
+              "after": "2025-08-21"
+            }
+          }
+        }
+      ]
+    },
+    "lora_1.5b": {
+      "n": 200,
+      "raw_hits": 175,
+      "verified_hits": 181,
+      "raw_schema": 197,
+      "verified_schema": 197,
+      "raw_false_fills": 0,
+      "gold_nulls": 235,
+      "fixed": [
+        24,
+        25,
+        50,
+        51,
+        103,
+        132,
+        143
+      ],
+      "regressed": [
+        66
+      ],
+      "remaining_errors": [
+        7,
+        18,
+        31,
+        32,
+        48,
+        66,
+        67,
+        76,
+        77,
+        104,
+        107,
+        111,
+        116,
+        127,
+        140,
+        169,
+        170,
+        172,
+        181
+      ],
+      "edits": [
+        {
+          "idx": 24,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-10",
+              "after": "2025-03-12"
+            }
+          }
+        },
+        {
+          "idx": 25,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 48,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 50,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 51,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 66,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 103,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-21",
+              "after": "2025-05-31"
+            }
+          }
+        },
+        {
+          "idx": 132,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-09-11",
+              "after": "2025-09-20"
+            }
+          }
+        },
+        {
+          "idx": 143,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-14",
+              "after": "2025-03-17"
+            }
+          }
+        }
+      ]
+    },
+    "base_7b": {
+      "n": 200,
+      "raw_hits": 45,
+      "verified_hits": 49,
+      "raw_schema": 194,
+      "verified_schema": 194,
+      "raw_false_fills": 5,
+      "gold_nulls": 235,
+      "fixed": [
+        2,
+        20,
+        36,
+        132
+      ],
+      "regressed": [],
+      "remaining_errors": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        31,
+        34,
+        35,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        75,
+        76,
+        77,
+        78,
+        80,
+        81,
+        82,
+        83,
+        84,
+        86,
+        87,
+        89,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        116,
+        117,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        130,
+        131,
+        134,
+        136,
+        137,
+        138,
+        139,
+        140,
+        142,
+        143,
+        144,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        153,
+        156,
+        157,
+        158,
+        160,
+        161,
+        167,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        177,
+        178,
+        180,
+        181,
+        182,
+        183,
+        184,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        194,
+        195,
+        196,
+        197,
+        199
+      ],
+      "edits": [
+        {
+          "idx": 2,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-30",
+              "after": "2025-05-15"
+            }
+          }
+        },
+        {
+          "idx": 7,
+          "changes": {
+            "quantity": {
+              "before": 800,
+              "after": 8000
+            }
+          }
+        },
+        {
+          "idx": 20,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-12",
+              "after": "2025-08-06"
+            }
+          }
+        },
+        {
+          "idx": 24,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-02-10",
+              "after": "2025-03-12"
+            }
+          }
+        },
+        {
+          "idx": 27,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-17",
+              "after": "2025-08-29"
+            }
+          }
+        },
+        {
+          "idx": 34,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-25",
+              "after": "2025-07-14"
+            }
+          }
+        },
+        {
+          "idx": 36,
+          "changes": {
+            "quantity": {
+              "before": 30000,
+              "after": 3000
+            }
+          }
+        },
+        {
+          "idx": 66,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-27",
+              "after": "2025-08-05"
+            }
+          }
+        },
+        {
+          "idx": 68,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-02-26",
+              "after": "2025-02-12"
+            }
+          }
+        },
+        {
+          "idx": 70,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-11",
+              "after": "2025-10-17"
+            }
+          }
+        },
+        {
+          "idx": 81,
+          "changes": {
+            "quantity": {
+              "before": 15000,
+              "after": 1500
+            }
+          }
+        },
+        {
+          "idx": 95,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-19",
+              "after": "2025-07-08"
+            },
+            "quantity": {
+              "before": 20000,
+              "after": 2000
+            }
+          }
+        },
+        {
+          "idx": 110,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-28",
+              "after": "2025-06-27"
+            }
+          }
+        },
+        {
+          "idx": 125,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-09-30",
+              "after": "2025-10-06"
+            }
+          }
+        },
+        {
+          "idx": 132,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-21",
+              "after": "2025-09-20"
+            }
+          }
+        },
+        {
+          "idx": 143,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-15",
+              "after": "2025-03-17"
+            }
+          }
+        },
+        {
+          "idx": 146,
+          "changes": {
+            "quantity": {
+              "before": 500,
+              "after": 5000
+            }
+          }
+        },
+        {
+          "idx": 147,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-29",
+              "after": "2025-05-12"
+            }
+          }
+        },
+        {
+          "idx": 161,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-06",
+              "after": "2025-08-07"
+            }
+          }
+        },
+        {
+          "idx": 173,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-09-18",
+              "after": "2025-09-17"
+            }
+          }
+        },
+        {
+          "idx": 184,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-27",
+              "after": "2025-05-21"
+            }
+          }
+        },
+        {
+          "idx": 190,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-09-25",
+              "after": "2025-09-24"
+            }
+          }
+        },
+        {
+          "idx": 192,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-22",
+              "after": "2025-08-21"
+            }
+          }
+        }
+      ]
+    },
+    "lora_7b": {
+      "n": 200,
+      "raw_hits": 186,
+      "verified_hits": 192,
+      "raw_schema": 198,
+      "verified_schema": 198,
+      "raw_false_fills": 0,
+      "gold_nulls": 235,
+      "fixed": [
+        25,
+        48,
+        50,
+        51,
+        103,
+        132,
+        143
+      ],
+      "regressed": [
+        66
+      ],
+      "remaining_errors": [
+        7,
+        66,
+        104,
+        116,
+        124,
+        127,
+        169,
+        170
+      ],
+      "edits": [
+        {
+          "idx": 25,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 48,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 50,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 51,
+          "changes": {
+            "quantity": {
+              "before": 1200,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 66,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 103,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-02",
+              "after": "2025-05-31"
+            }
+          }
+        },
+        {
+          "idx": 132,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-09-21",
+              "after": "2025-09-20"
+            }
+          }
+        },
+        {
+          "idx": 143,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-16",
+              "after": "2025-03-17"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "ood": {
+    "quantity_conflict_indices": [],
+    "base_1.5b": {
+      "n": 150,
+      "raw_hits": 11,
+      "verified_hits": 18,
+      "raw_schema": 106,
+      "verified_schema": 107,
+      "raw_false_fills": 65,
+      "gold_nulls": 129,
+      "fixed": [
+        25,
+        56,
+        76,
+        103,
+        111,
+        137,
+        139
+      ],
+      "regressed": [],
+      "remaining_errors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        34,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        138,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149
+      ],
+      "edits": [
+        {
+          "idx": 0,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-01",
+              "after": "2025-05-27"
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-22",
+              "after": "2025-04-27"
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-25",
+              "after": "2025-08-28"
+            }
+          }
+        },
+        {
+          "idx": 7,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-21",
+              "after": "2025-05-19"
+            }
+          }
+        },
+        {
+          "idx": 11,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-27",
+              "after": "2025-05-26"
+            }
+          }
+        },
+        {
+          "idx": 12,
+          "changes": {
+            "quantity": {
+              "before": 12000,
+              "after": 1200
+            }
+          }
+        },
+        {
+          "idx": 14,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-01-08",
+              "after": "2025-02-15"
+            }
+          }
+        },
+        {
+          "idx": 17,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-18",
+              "after": "2025-04-02"
+            }
+          }
+        },
+        {
+          "idx": 21,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-18",
+              "after": "2025-03-12"
+            }
+          }
+        },
+        {
+          "idx": 23,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-20",
+              "after": "2025-06-08"
+            }
+          }
+        },
+        {
+          "idx": 25,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-11-1",
+              "after": "2025-12-13"
+            }
+          }
+        },
+        {
+          "idx": 26,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-26",
+              "after": "2025-08-21"
+            }
+          }
+        },
+        {
+          "idx": 40,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-11-06",
+              "after": "2025-10-25"
+            }
+          }
+        },
+        {
+          "idx": 48,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-12-23",
+              "after": "2025-11-21"
+            }
+          }
+        },
+        {
+          "idx": 53,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-11-04",
+              "after": "2025-11-16"
+            }
+          }
+        },
+        {
+          "idx": 56,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-17",
+              "after": "2025-02-21"
+            }
+          }
+        },
+        {
+          "idx": 62,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-11-17",
+              "after": "2025-11-09"
+            }
+          }
+        },
+        {
+          "idx": 76,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-26",
+              "after": "2025-06-05"
+            }
+          }
+        },
+        {
+          "idx": 79,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-26",
+              "after": "2025-07-01"
+            }
+          }
+        },
+        {
+          "idx": 84,
+          "changes": {
+            "quantity": {
+              "before": 3,
+              "after": 3000
+            }
+          }
+        },
+        {
+          "idx": 88,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-31",
+              "after": "2025-09-01"
+            }
+          }
+        },
+        {
+          "idx": 89,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-06",
+              "after": "2025-07-11"
+            }
+          }
+        },
+        {
+          "idx": 94,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-12",
+              "after": "2025-02-17"
+            }
+          }
+        },
+        {
+          "idx": 103,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-12",
+              "after": "2025-04-29"
+            }
+          }
+        },
+        {
+          "idx": 105,
+          "changes": {
+            "quantity": {
+              "before": 100,
+              "after": 50
+            }
+          }
+        },
+        {
+          "idx": 107,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-15",
+              "after": "2025-08-03"
+            }
+          }
+        },
+        {
+          "idx": 111,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-01",
+              "after": "2025-03-06"
+            }
+          }
+        },
+        {
+          "idx": 113,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-09-27",
+              "after": "2025-10-27"
+            }
+          }
+        },
+        {
+          "idx": 120,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-02-15",
+              "after": "2025-02-13"
+            }
+          }
+        },
+        {
+          "idx": 137,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-22",
+              "after": "2025-06-11"
+            }
+          }
+        },
+        {
+          "idx": 139,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-04-10",
+              "after": "2025-04-06"
+            }
+          }
+        },
+        {
+          "idx": 140,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-25",
+              "after": "2025-08-29"
+            }
+          }
+        },
+        {
+          "idx": 145,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-03",
+              "after": "2025-08-02"
+            }
+          }
+        }
+      ]
+    },
+    "lora_1.5b": {
+      "n": 150,
+      "raw_hits": 121,
+      "verified_hits": 136,
+      "raw_schema": 146,
+      "verified_schema": 147,
+      "raw_false_fills": 0,
+      "gold_nulls": 129,
+      "fixed": [
+        2,
+        7,
+        17,
+        25,
+        76,
+        79,
+        80,
+        88,
+        89,
+        94,
+        111,
+        113,
+        117,
+        126,
+        145
+      ],
+      "regressed": [],
+      "remaining_errors": [
+        8,
+        16,
+        23,
+        35,
+        41,
+        55,
+        65,
+        77,
+        99,
+        106,
+        109,
+        123,
+        141,
+        149
+      ],
+      "edits": [
+        {
+          "idx": 2,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 7,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-29",
+              "after": "2025-05-19"
+            }
+          }
+        },
+        {
+          "idx": 17,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-28",
+              "after": "2025-04-02"
+            }
+          }
+        },
+        {
+          "idx": 25,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-12-03",
+              "after": "2025-12-13"
+            }
+          }
+        },
+        {
+          "idx": 76,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-36",
+              "after": "2025-06-05"
+            }
+          }
+        },
+        {
+          "idx": 79,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-21",
+              "after": "2025-07-01"
+            }
+          }
+        },
+        {
+          "idx": 80,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 88,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-22",
+              "after": "2025-09-01"
+            }
+          }
+        },
+        {
+          "idx": 89,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-01",
+              "after": "2025-07-11"
+            }
+          }
+        },
+        {
+          "idx": 94,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-02-07",
+              "after": "2025-02-17"
+            }
+          }
+        },
+        {
+          "idx": 111,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-04",
+              "after": "2025-03-06"
+            }
+          }
+        },
+        {
+          "idx": 113,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-11-06",
+              "after": "2025-10-27"
+            }
+          }
+        },
+        {
+          "idx": 117,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 126,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 145,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-23",
+              "after": "2025-08-02"
+            }
+          }
+        }
+      ]
+    },
+    "base_7b": {
+      "n": 150,
+      "raw_hits": 23,
+      "verified_hits": 29,
+      "raw_schema": 140,
+      "verified_schema": 140,
+      "raw_false_fills": 1,
+      "gold_nulls": 129,
+      "fixed": [
+        2,
+        25,
+        57,
+        88,
+        107,
+        139
+      ],
+      "regressed": [],
+      "remaining_errors": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        20,
+        22,
+        23,
+        26,
+        27,
+        28,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        85,
+        86,
+        89,
+        90,
+        91,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        108,
+        109,
+        110,
+        111,
+        113,
+        114,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        140,
+        141,
+        144,
+        145,
+        148,
+        149
+      ],
+      "edits": [
+        {
+          "idx": 0,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-17",
+              "after": "2025-05-27"
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-25",
+              "after": "2025-08-28"
+            }
+          }
+        },
+        {
+          "idx": 11,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-28",
+              "after": "2025-05-26"
+            }
+          }
+        },
+        {
+          "idx": 14,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-02-26",
+              "after": "2025-02-15"
+            }
+          }
+        },
+        {
+          "idx": 17,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-31",
+              "after": "2025-04-02"
+            }
+          }
+        },
+        {
+          "idx": 25,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-11-15",
+              "after": "2025-12-13"
+            }
+          }
+        },
+        {
+          "idx": 26,
+          "changes": {
+            "quantity": {
+              "before": 200,
+              "after": 2000
+            }
+          }
+        },
+        {
+          "idx": 53,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-11-04",
+              "after": "2025-11-16"
+            }
+          }
+        },
+        {
+          "idx": 57,
+          "changes": {
+            "quantity": {
+              "before": 800,
+              "after": 3000
+            }
+          }
+        },
+        {
+          "idx": 62,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-10-30",
+              "after": "2025-11-09"
+            }
+          }
+        },
+        {
+          "idx": 76,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-16",
+              "after": "2025-06-05"
+            }
+          }
+        },
+        {
+          "idx": 79,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-26",
+              "after": "2025-07-01"
+            }
+          }
+        },
+        {
+          "idx": 88,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-30",
+              "after": "2025-09-01"
+            }
+          }
+        },
+        {
+          "idx": 107,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-14",
+              "after": "2025-08-03"
+            }
+          }
+        },
+        {
+          "idx": 113,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-10-28",
+              "after": "2025-10-27"
+            }
+          }
+        },
+        {
+          "idx": 120,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-01-25",
+              "after": "2025-02-13"
+            }
+          }
+        },
+        {
+          "idx": 137,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-12",
+              "after": "2025-06-11"
+            }
+          }
+        },
+        {
+          "idx": 139,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-13",
+              "after": "2025-04-06"
+            }
+          }
+        },
+        {
+          "idx": 140,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-06-25",
+              "after": "2025-08-29"
+            },
+            "quantity": {
+              "before": 10000,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 145,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-07-03",
+              "after": "2025-08-02"
+            }
+          }
+        }
+      ]
+    },
+    "lora_7b": {
+      "n": 150,
+      "raw_hits": 137,
+      "verified_hits": 145,
+      "raw_schema": 150,
+      "verified_schema": 150,
+      "raw_false_fills": 0,
+      "gold_nulls": 129,
+      "fixed": [
+        2,
+        17,
+        80,
+        88,
+        103,
+        117,
+        126,
+        140
+      ],
+      "regressed": [],
+      "remaining_errors": [
+        16,
+        41,
+        65,
+        109,
+        123
+      ],
+      "edits": [
+        {
+          "idx": 2,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 17,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-03-31",
+              "after": "2025-04-02"
+            }
+          }
+        },
+        {
+          "idx": 80,
+          "changes": {
+            "quantity": {
+              "before": 1200,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 88,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-22",
+              "after": "2025-09-01"
+            }
+          }
+        },
+        {
+          "idx": 103,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-05-01",
+              "after": "2025-04-29"
+            }
+          }
+        },
+        {
+          "idx": 117,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 126,
+          "changes": {
+            "quantity": {
+              "before": 1500,
+              "after": 1000
+            }
+          }
+        },
+        {
+          "idx": 140,
+          "changes": {
+            "delivery_date": {
+              "before": "2025-08-30",
+              "after": "2025-08-29"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

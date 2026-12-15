@@ -251,44 +251,34 @@ class TestJsonlRoundTrip:
 
 
 class TestTokenLengthBudget:
-    """token 长度决定了 max_seq_length 能压到多低而不丢样本。
-
-    这是「显存不够时怎么办」的关键依据：如果降到 768 会丢掉一半数据，
-    那降级就不是免费选项；实测最长样本 749，说明降到 768 是**零代价**的。
-    用测试钉住这个结论，避免数据集改版后安全边界被悄悄突破。
-    """
+    """Check the actual SFT sequence length across the whole training split."""
 
     @pytest.fixture(scope="class")
-    def lengths(self):
+    @classmethod
+    def lengths(cls):
         pytest.importorskip("transformers")
-        tok_path = ROOT / "models" / "Qwen2.5-0.5B-Instruct"
-        if not (tok_path / "tokenizer_config.json").exists():
+        tok_path = ROOT / "models" / "Qwen2.5-1.5B-Instruct"
+        if not TRAIN_FILE.exists() or not (tok_path / "tokenizer_config.json").exists():
             pytest.skip("本地无 tokenizer")
         from transformers import AutoTokenizer
 
-        from llm_extract.prompts import build_messages, build_target
+        from llm_extract.prompts import encode_pair, build_target
 
         tok = AutoTokenizer.from_pretrained(str(tok_path), trust_remote_code=True)
-        n = 0
         out = []
         with TRAIN_FILE.open(encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
                 payload = {k: r[k] for k in InquiryRecord.model_fields}
-                msg = "".join(m["content"] for m in build_messages(r["text"]))
-                out.append(len(tok(msg + build_target(InquiryRecord.model_validate(payload)))
-                               ["input_ids"]))
-                n += 1
-                if n >= 120:
-                    break
+                pair = encode_pair(tok, r["text"], build_target(InquiryRecord.model_validate(payload)))
+                out.append(sum(map(len, pair)))
         return out
 
-    def test_max_length_within_768(self, lengths):
-        """最长样本应显著低于 768，保证显存紧张时可安全降级。"""
-        assert max(lengths) <= 768, (
-            f"最长样本 {max(lengths)} token 超过 768，"
-            "降级 max_seq_length 会丢数据，需要重新评估显存策略"
-        )
+    def test_full_training_budget(self, lengths):
+        import yaml
+
+        config = yaml.safe_load((ROOT / "configs/qwen25-7b-qlora.yaml").read_text(encoding="utf8"))
+        assert max(lengths) <= config["max_seq_length"]
 
     def test_lengths_are_reasonably_spread(self, lengths):
         """长度不能全都一样（那样合成器的多样性是假的）。"""

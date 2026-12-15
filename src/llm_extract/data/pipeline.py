@@ -11,10 +11,8 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +25,7 @@ from llm_extract.data.synth import (
     SynthConfig,
     generate,
 )
-from llm_extract.prompts import build_messages, build_target
+from llm_extract.prompts import build_target, encode_pair
 from llm_extract.schema import FIELD_ORDER, InquiryRecord, normalize_text
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -140,7 +138,8 @@ def clean(df: pd.DataFrame, min_chars: int = 40, max_chars: int = 900) -> tuple[
     #     实测：早期版本 OOD 集有 27 条因此矛盾，is_urgent 误报 18 条（12%）。
     #     注意这里只排查**引用行**，不碰「不着急」这类否定表述——
     #     后者是刻意设计的干扰项，模型本就应该判 False。
-    df = df[~(~df["is_urgent"] & df["text"].apply(_has_quoted_urgency))]
+    quoted = df["text"].apply(_has_quoted_urgency).astype(bool)
+    df = df[~(~df["is_urgent"] & quoted)]
     step("无引用加急污染")
 
     df = df.drop(columns=["_near_key"]).reset_index(drop=True)
@@ -154,27 +153,22 @@ def clean(df: pd.DataFrame, min_chars: int = 40, max_chars: int = 900) -> tuple[
 def add_token_length(df: pd.DataFrame, model_path: str | None, max_tokens: int) -> pd.DataFrame:
     """用真实 tokenizer 统计 prompt+target 的 token 数。
 
-    没有 tokenizer 时退化为字符数估算（中文约 1 token ≈ 1.2 字符），保证流水线可离线跑通。
+    If no tokenizer was requested, report a character estimate for offline previews.
     """
     df = df.copy()
     tok = None
     if model_path:
-        try:
-            from transformers import AutoTokenizer
+        from transformers import AutoTokenizer
 
-            tok = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
-        except Exception as exc:  # noqa: BLE001 - 离线时降级，不阻塞流水线
-            print(f"[warn] 加载 tokenizer 失败（{exc}），退化为字符估算", file=sys.stderr)
-            tok = None
+        tok = AutoTokenizer.from_pretrained(model_path)
 
     if tok is not None:
         def _n(row: pd.Series) -> int:
-            msgs = build_messages(row["text"])
-            prefix = "".join(m["content"] for m in msgs)
-            return len(tok(prefix + row["target_json"])["input_ids"])
+            prompt, answer = encode_pair(tok, row["text"], row["target_json"])
+            return len(prompt) + len(answer)
 
         df["n_tokens"] = df.apply(_n, axis=1)
-        df["token_count_method"] = "tokenizer"
+        df["token_count_method"] = "chat_template + target + EOS"
     else:
         df["n_tokens"] = ((df["text"].str.len() + df["target_json"].str.len()) / 1.2).round().astype(int)
         df["token_count_method"] = "char_estimate"
@@ -205,7 +199,8 @@ def split_dataset(
     ood_pool = df[df["template_family"].isin(OOD_FAMILIES)].copy()
 
     # OOD 集：优先挑最长的（长文本更难），保证难度不虚低
-    ood = ood_pool.sort_values("n_tokens", ascending=False).head(n_test_ood).copy()
+    # Keep original generation order for ties, including the selection boundary.
+    ood = ood_pool.sort_values("n_tokens", ascending=False, kind="stable").head(n_test_ood).copy()
 
     # 按 skeleton_key 分组，避免同骨架样本同时出现在 train / test。
     # 只留出 test_iid 所需的那部分骨架，其余全部投入 train/val —— 不要凭白浪费数据。
@@ -394,8 +389,8 @@ def main() -> None:
     print("[5/5] 落盘 ...")
     for name, sub in splits.items():
         write_jsonl(sub, args.out_dir / f"{name}.jsonl")
-    write_stats_md(ROOT / "reports" / "dataset_stats.md", funnel, splits, df, cfg)
-    print(f"完成 → {args.out_dir} / reports/dataset_stats.md")
+    write_stats_md(args.out_dir / "dataset_stats.md", funnel, splits, df, cfg)
+    print(f"Saved splits and dataset_stats.md to {args.out_dir}")
 
 
 if __name__ == "__main__":

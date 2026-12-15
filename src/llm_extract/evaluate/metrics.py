@@ -21,8 +21,6 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
-from pydantic import ValidationError
-
 from llm_extract.schema import (
     FIELD_ORDER,
     FIELD_SPECS,
@@ -159,16 +157,18 @@ def evaluate_one(
 
     # schema 校验：多余字段 / 枚举越界 / 类型错误都算不合规
     try:
+        if not set(FIELD_ORDER).issubset(obj):
+            raise ValueError("Missing required output keys")
         validated = InquiryRecord.model_validate(obj)
         rec.schema_ok = True
         normalized_pred = validated.to_target_json()
-    except ValidationError as exc:
+    except ValueError as exc:
         rec.schema_error = str(exc).splitlines()[0][:180]
         # schema 不合法时仍做字段级比对（如 {} 里缺字段按错处理）
         normalized_pred = obj
 
     for f in FIELD_ORDER:
-        rec.field_correct[f] = values_equal(f, normalized_pred.get(f), gold.get(f))
+        rec.field_correct[f] = f in normalized_pred and values_equal(f, normalized_pred[f], gold.get(f))
     # exact_match 要求「格式合规」且「9 个字段全对」。
     # 只有字段对但多吐了一个字段，下游照样会炸，不能算完全正确。
     rec.exact_match = rec.schema_ok and all(rec.field_correct.values())
