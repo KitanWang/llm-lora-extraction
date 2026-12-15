@@ -1,0 +1,78 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "seed": 20251015,
+  "train_seed": 42,
+  "splits": {
+    "train": {
+      "n": 1590,
+      "sha256_lf": "e80a3eadcc25b05c19be5d6d9c0ef677bffe1759ca2f42f51c80a8eec4e4b5f7",
+      "quantity_texts_changed": 31,
+      "families": [
+        "bullet_list",
+        "email_formal",
+        "im_chat",
+        "mixed_informal"
+      ]
+    },
+    "val": {
+      "n": 120,
+      "sha256_lf": "b6674d1395fda91c080da009adf38e34be29a89bbcfcabb6f737468eb00e162c",
+      "quantity_texts_changed": 2,
+      "families": [
+        "bullet_list",
+        "email_formal",
+        "im_chat",
+        "mixed_informal"
+      ]
+    },
+    "test_iid": {
+      "n": 200,
+      "sha256_lf": "17024b2aeb1e9fe01f5dd77042a0bb5ff4bea739c876f43fd2badb64c16f158d",
+      "quantity_texts_changed": 1,
+      "families": [
+        "bullet_list",
+        "email_formal",
+        "im_chat",
+        "mixed_informal"
+      ]
+    },
+    "test_ood": {
+      "n": 150,
+      "sha256_lf": "bb398b18ae16623559ea4609adf3aec658d224aa3a06d61ff4269769fd2db35c",
+      "quantity_texts_changed": 0,
+      "families": [
+        "phone_transcript",
+        "quote_reply"
+      ]
+    },
+    "challenge": {
+      "n": 100,
+      "sha256_lf": "8764c7169bba5a835d1c34d3bd276556db3d6ba2bc37840e2689ed385df2a483",
+      "quantity_texts_changed": 0,
+      "families": [
+        "calendar",
+        "history",
+        "revision",
+        "table"
+      ]
+    }
+  },
+  "pool": 3000,
+  "quantity_texts_changed": 47,
+  "scoring": "Primary: strict JSON object with exactly nine keys, no duplicate keys, correct types and values, no field normalization. Secondary: original normalized score and source verifier. Keep the challenge separate.",
+  "decoding": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 256
+  },
+  "files_sha256_lf": {
+    "src/llm_extract/prompts.py": "cea49b75f9c94983adc9cac2abd00f80f4089003caef9f566f38113346bbf3d2",
+    "src/llm_extract/evaluate/verify.py": "a076bb14c71d936685369b2aa5ed360a38d8e5bbc28640802e36fab9700419dc",
+    "src/llm_extract/evaluate/metrics.py": "dec2a56f64adce1d394ac9009d5c849f87cf2597f7830e0b204825ecc8b1d317",
+    "src/llm_extract/schema.py": "be56886f9214b610416df43dd1cb58fd0b06c39554fc5da16b43aff1ad6fe610",
+    "src/llm_extract/data/synth.py": "b7e4dda04b54609cd18c6e1c7ad7079083085ff15841253b04cd36123a8f84cb",
+    "src/llm_extract/data/pipeline.py": "b3e39986935aa602f9470b0093ca837a1c9d66461c44f24c5962fce4b69c8edf",
+    "src/llm_extract/train/sft.py": "27b39dc5c78d43c7fbce7b3c581d7e895b7aadfcf165fb8e8f501d1e2a4f2684",
+    "configs/qwen25-7b-qlora.yaml": "6f00fe63571f7b785eb44f2f5dac362d06d3b563de4503bce83fc8446f8f38a8"
+  }
+}

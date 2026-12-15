@@ -18,8 +18,9 @@ num_train_epochs: 2.0
 warmup_ratio: 0.05
 lr_scheduler_type: cosine
 max_grad_norm: 1.0
-logging_steps: 5
-save_strategy: epoch
+logging_steps: 2
+save_strategy: steps
+save_steps: 25
 eval_strategy: epoch
 
 bf16: true
@@ -28,11 +29,7 @@ optim: paged_adamw_8bit                  # 优化器状态分页到 CPU，避免
 load_in_4bit: true
 bnb_4bit_quant_type: nf4
 bnb_4bit_use_double_quant: true
-# 7B 在 8GB 卡上必须为 false：不把 embed_tokens / lm_head 升到 fp32。
-# 这两者各 152064×3584（tie_word_embeddings=false，互不共享），
-# fp16 各 1.02 GB，升 fp32 后各 2.04 GB —— 合计多占 2.04 GB，必然 OOM。
-# 实测：升级→训练峰值 10.52 GiB（超物理显存，靠内存超售卖命，110s/step）；
-#       不升级→峰值 6.05 GiB，可正常训练。
+# Avoid upcasting the untied input and output embedding weights.
 fp32_upcast_non_quantized: false
 
 lora_r: 16
@@ -50,8 +47,5 @@ lora_target_modules:
 seed: 42
 report_to: none
 
-# 只对答案位置计算 logits（lm_head 输出 [B, T, 151936]，T=1024 时仅此一项就 ~311MB）。
-# 0.5B QLoRA 实测：开启前后训练峰值 3.40 GiB → 1.43 GiB（降 58%），
-# 且监督 token 数与 loss 完全等价（相对差 9.4e-08，bf16 精度内）。
-# 这是 7B 能在 8 GB 卡上训练的前提，不要关闭。
+# Project only the suffix needed for the supervised labels.
 logits_to_keep: true

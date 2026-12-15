@@ -13,6 +13,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from datetime import datetime, timezone
+from importlib.metadata import version
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -59,6 +61,7 @@ class TrainConfig:
     max_grad_norm: float = 1.0
     logging_steps: int = 10
     save_strategy: str = "epoch"
+    save_steps: int = 500
     eval_strategy: str = "epoch"
 
     bf16: bool = True
@@ -309,6 +312,7 @@ def main() -> None:
     ap.add_argument("--expandable-segments", action="store_true",
                     help="启用 CUDA 可扩展内存段，缓解高显存占用下的分配器碎片化")
     args = ap.parse_args()
+    started = datetime.now(timezone.utc).isoformat()
 
     # 必须在 import torch 之后、任何 CUDA 分配之前设置才生效；
     # 这里通过环境变量让子进程/后续 CUDA 上下文读取到。
@@ -365,6 +369,7 @@ def main() -> None:
         max_grad_norm=cfg.max_grad_norm,
         logging_steps=cfg.logging_steps,
         save_strategy=cfg.save_strategy,
+        save_steps=cfg.save_steps,
         eval_strategy=cfg.eval_strategy,
         bf16=cfg.bf16,
         gradient_checkpointing=cfg.gradient_checkpointing,
@@ -375,6 +380,9 @@ def main() -> None:
         max_steps=args.max_steps,
         save_total_limit=2,
         dataloader_num_workers=0,
+        logging_first_step=True,
+        logging_nan_inf_filter=False,
+        disable_tqdm=True,
     )
 
     trainer = Trainer(
@@ -409,6 +417,17 @@ def main() -> None:
         peak = 0.0
 
     metrics = {
+        "started_utc": started,
+        "finished_utc": datetime.now(timezone.utc).isoformat(),
+        "global_step": trainer.state.global_step,
+        "history": trainer.state.log_history,
+        "resumed": bool(resume),
+        "versions": {p: version(p) for p in
+                     ("torch", "transformers", "peft", "bitsandbytes", "accelerate", "datasets")},
+        "cuda_version": torch.version.cuda,
+        "input_embedding_dtype": str(model.get_input_embeddings().weight.dtype),
+        "output_embedding_dtype": str(model.get_output_embeddings().weight.dtype),
+        "trainable_dtypes": sorted({str(p.dtype) for p in model.parameters() if p.requires_grad}),
         "config": asdict(cfg),
         "train_metrics": train_result.metrics,
         "param_total": params["total"],
@@ -420,7 +439,7 @@ def main() -> None:
         "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
     }
     (out_dir / "train_metrics.json").write_text(
-        json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(metrics, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8"
     )
     print(f"完成 → {out_dir}")
 
