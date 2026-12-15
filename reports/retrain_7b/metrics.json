@@ -1,0 +1,1584 @@
+{
+  "base_test_iid": {
+    "raw": {
+      "plain_objects": 200,
+      "strict_hits": 42,
+      "strict_field_errors": {
+        "contact_phone": 42,
+        "currency": 5,
+        "customer_name": 10,
+        "delivery_date": 68,
+        "is_urgent": 14,
+        "payment_terms": 7,
+        "quantity": 9,
+        "unit_price": 114
+      },
+      "normalized_hits": 45,
+      "gold_nulls": 235,
+      "false_fills": 5,
+      "strict_by_family": {
+        "bullet_list": {
+          "hits": 10,
+          "n": 43
+        },
+        "email_formal": {
+          "hits": 15,
+          "n": 60
+        },
+        "im_chat": {
+          "hits": 11,
+          "n": 59
+        },
+        "mixed_informal": {
+          "hits": 6,
+          "n": 38
+        }
+      },
+      "normalized_metrics": {
+        "n": 200,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.97,
+        "exact_match_rate": 0.225,
+        "field_acc": {
+          "customer_name": 0.95,
+          "product_model": 1.0,
+          "quantity": 0.955,
+          "unit_price": 0.43,
+          "currency": 0.975,
+          "delivery_date": 0.66,
+          "payment_terms": 0.965,
+          "is_urgent": 0.93,
+          "contact_phone": 0.835
+        },
+        "hallucination_rate": {
+          "customer_name": 0.13793103448275862,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.022222222222222223
+        },
+        "omission_rate": {
+          "customer_name": 0.029239766081871343,
+          "product_model": 0.0,
+          "quantity": 0.02247191011235955,
+          "unit_price": 0.7808219178082192,
+          "currency": 0.0,
+          "delivery_date": 0.05847953216374269,
+          "payment_terms": 0.013888888888888888,
+          "is_urgent": 0.015,
+          "contact_phone": 0.2064516129032258
+        },
+        "enum_confusion": {
+          "currency": {
+            "USD -> CNY": 5
+          },
+          "payment_terms": {
+            "款到发货 -> 货到付款": 3,
+            "款到发货 -> 货到发货": 2,
+            "月结30天 -> None": 1,
+            "货到付款 -> None": 1
+          }
+        },
+        "by_template_family": {
+          "bullet_list": {
+            "n": 43,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.2558139534883721,
+            "avg_field_acc": 0.8708010335917312
+          },
+          "email_formal": {
+            "n": 60,
+            "schema_valid_rate": 0.95,
+            "exact_match_rate": 0.25,
+            "avg_field_acc": 0.8666666666666667
+          },
+          "im_chat": {
+            "n": 59,
+            "schema_valid_rate": 0.9661016949152542,
+            "exact_match_rate": 0.2033898305084746,
+            "avg_field_acc": 0.8361581920903955
+          },
+          "mixed_informal": {
+            "n": 38,
+            "schema_valid_rate": 0.9736842105263158,
+            "exact_match_rate": 0.18421052631578946,
+            "avg_field_acc": 0.8508771929824562
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 6
+        }
+      }
+    },
+    "verified": {
+      "plain_objects": 200,
+      "strict_hits": 46,
+      "strict_field_errors": {
+        "contact_phone": 42,
+        "currency": 5,
+        "customer_name": 10,
+        "delivery_date": 49,
+        "is_urgent": 14,
+        "payment_terms": 7,
+        "quantity": 4,
+        "unit_price": 114
+      },
+      "normalized_hits": 49,
+      "gold_nulls": 235,
+      "false_fills": 5,
+      "strict_by_family": {
+        "bullet_list": {
+          "hits": 10,
+          "n": 43
+        },
+        "email_formal": {
+          "hits": 17,
+          "n": 60
+        },
+        "im_chat": {
+          "hits": 11,
+          "n": 59
+        },
+        "mixed_informal": {
+          "hits": 8,
+          "n": 38
+        }
+      },
+      "normalized_metrics": {
+        "n": 200,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.97,
+        "exact_match_rate": 0.245,
+        "field_acc": {
+          "customer_name": 0.95,
+          "product_model": 1.0,
+          "quantity": 0.98,
+          "unit_price": 0.43,
+          "currency": 0.975,
+          "delivery_date": 0.755,
+          "payment_terms": 0.965,
+          "is_urgent": 0.93,
+          "contact_phone": 0.835
+        },
+        "hallucination_rate": {
+          "customer_name": 0.13793103448275862,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.022222222222222223
+        },
+        "omission_rate": {
+          "customer_name": 0.029239766081871343,
+          "product_model": 0.0,
+          "quantity": 0.02247191011235955,
+          "unit_price": 0.7808219178082192,
+          "currency": 0.0,
+          "delivery_date": 0.05847953216374269,
+          "payment_terms": 0.013888888888888888,
+          "is_urgent": 0.015,
+          "contact_phone": 0.2064516129032258
+        },
+        "enum_confusion": {
+          "currency": {
+            "USD -> CNY": 5
+          },
+          "payment_terms": {
+            "款到发货 -> 货到付款": 3,
+            "款到发货 -> 货到发货": 2,
+            "月结30天 -> None": 1,
+            "货到付款 -> None": 1
+          }
+        },
+        "by_template_family": {
+          "bullet_list": {
+            "n": 43,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.2558139534883721,
+            "avg_field_acc": 0.8785529715762274
+          },
+          "email_formal": {
+            "n": 60,
+            "schema_valid_rate": 0.95,
+            "exact_match_rate": 0.2833333333333333,
+            "avg_field_acc": 0.8833333333333333
+          },
+          "im_chat": {
+            "n": 59,
+            "schema_valid_rate": 0.9661016949152542,
+            "exact_match_rate": 0.2033898305084746,
+            "avg_field_acc": 0.847457627118644
+          },
+          "mixed_informal": {
+            "n": 38,
+            "schema_valid_rate": 0.9736842105263158,
+            "exact_match_rate": 0.23684210526315788,
+            "avg_field_acc": 0.868421052631579
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 6
+        }
+      }
+    },
+    "changed": [
+      2,
+      7,
+      20,
+      24,
+      27,
+      34,
+      36,
+      66,
+      68,
+      70,
+      81,
+      95,
+      110,
+      125,
+      132,
+      143,
+      146,
+      147,
+      161,
+      173,
+      184,
+      190,
+      192
+    ],
+    "fixed": [
+      2,
+      20,
+      36,
+      132
+    ],
+    "regressed": [],
+    "n": 200
+  },
+  "qlora_test_iid": {
+    "raw": {
+      "plain_objects": 200,
+      "strict_hits": 191,
+      "strict_field_errors": {
+        "delivery_date": 9
+      },
+      "normalized_hits": 191,
+      "gold_nulls": 235,
+      "false_fills": 0,
+      "strict_by_family": {
+        "bullet_list": {
+          "hits": 42,
+          "n": 43
+        },
+        "email_formal": {
+          "hits": 57,
+          "n": 60
+        },
+        "im_chat": {
+          "hits": 56,
+          "n": 59
+        },
+        "mixed_informal": {
+          "hits": 36,
+          "n": 38
+        }
+      },
+      "normalized_metrics": {
+        "n": 200,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.995,
+        "exact_match_rate": 0.955,
+        "field_acc": {
+          "customer_name": 1.0,
+          "product_model": 1.0,
+          "quantity": 1.0,
+          "unit_price": 1.0,
+          "currency": 1.0,
+          "delivery_date": 0.955,
+          "payment_terms": 1.0,
+          "is_urgent": 1.0,
+          "contact_phone": 1.0
+        },
+        "hallucination_rate": {
+          "customer_name": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.0,
+          "product_model": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "currency": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "is_urgent": 0.0,
+          "contact_phone": 0.0
+        },
+        "enum_confusion": {},
+        "by_template_family": {
+          "bullet_list": {
+            "n": 43,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.9767441860465116,
+            "avg_field_acc": 0.9974160206718345
+          },
+          "email_formal": {
+            "n": 60,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.95,
+            "avg_field_acc": 0.9944444444444444
+          },
+          "im_chat": {
+            "n": 59,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.9491525423728814,
+            "avg_field_acc": 0.9943502824858756
+          },
+          "mixed_informal": {
+            "n": 38,
+            "schema_valid_rate": 0.9736842105263158,
+            "exact_match_rate": 0.9473684210526315,
+            "avg_field_acc": 0.9941520467836258
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 1
+        }
+      }
+    },
+    "verified": {
+      "plain_objects": 200,
+      "strict_hits": 194,
+      "strict_field_errors": {
+        "delivery_date": 6
+      },
+      "normalized_hits": 194,
+      "gold_nulls": 235,
+      "false_fills": 0,
+      "strict_by_family": {
+        "bullet_list": {
+          "hits": 42,
+          "n": 43
+        },
+        "email_formal": {
+          "hits": 59,
+          "n": 60
+        },
+        "im_chat": {
+          "hits": 57,
+          "n": 59
+        },
+        "mixed_informal": {
+          "hits": 36,
+          "n": 38
+        }
+      },
+      "normalized_metrics": {
+        "n": 200,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.995,
+        "exact_match_rate": 0.97,
+        "field_acc": {
+          "customer_name": 1.0,
+          "product_model": 1.0,
+          "quantity": 1.0,
+          "unit_price": 1.0,
+          "currency": 1.0,
+          "delivery_date": 0.97,
+          "payment_terms": 1.0,
+          "is_urgent": 1.0,
+          "contact_phone": 1.0
+        },
+        "hallucination_rate": {
+          "customer_name": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.0,
+          "product_model": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "currency": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "is_urgent": 0.0,
+          "contact_phone": 0.0
+        },
+        "enum_confusion": {},
+        "by_template_family": {
+          "bullet_list": {
+            "n": 43,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.9767441860465116,
+            "avg_field_acc": 0.9974160206718345
+          },
+          "email_formal": {
+            "n": 60,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.9833333333333333,
+            "avg_field_acc": 0.9981481481481481
+          },
+          "im_chat": {
+            "n": 59,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.9661016949152542,
+            "avg_field_acc": 0.9962335216572504
+          },
+          "mixed_informal": {
+            "n": 38,
+            "schema_valid_rate": 0.9736842105263158,
+            "exact_match_rate": 0.9473684210526315,
+            "avg_field_acc": 0.9941520467836258
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 1
+        }
+      }
+    },
+    "changed": [
+      103,
+      132,
+      143
+    ],
+    "fixed": [
+      103,
+      132,
+      143
+    ],
+    "regressed": [],
+    "n": 200
+  },
+  "paired_test_iid": {
+    "gained": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      86,
+      87,
+      89,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      116,
+      117,
+      120,
+      121,
+      122,
+      123,
+      125,
+      126,
+      128,
+      130,
+      131,
+      134,
+      136,
+      137,
+      138,
+      139,
+      140,
+      142,
+      144,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      153,
+      156,
+      157,
+      158,
+      160,
+      161,
+      167,
+      168,
+      169,
+      171,
+      172,
+      173,
+      174,
+      175,
+      177,
+      178,
+      180,
+      181,
+      182,
+      183,
+      184,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199
+    ],
+    "lost": []
+  },
+  "base_test_ood": {
+    "raw": {
+      "plain_objects": 150,
+      "strict_hits": 21,
+      "strict_field_errors": {
+        "contact_phone": 60,
+        "currency": 6,
+        "customer_name": 23,
+        "delivery_date": 59,
+        "is_urgent": 17,
+        "payment_terms": 10,
+        "quantity": 5,
+        "unit_price": 74
+      },
+      "normalized_hits": 25,
+      "gold_nulls": 132,
+      "false_fills": 1,
+      "strict_by_family": {
+        "phone_transcript": {
+          "hits": 9,
+          "n": 58
+        },
+        "quote_reply": {
+          "hits": 12,
+          "n": 92
+        }
+      },
+      "normalized_metrics": {
+        "n": 150,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.9266666666666666,
+        "exact_match_rate": 0.16666666666666666,
+        "field_acc": {
+          "customer_name": 0.8466666666666667,
+          "product_model": 1.0,
+          "quantity": 0.9666666666666667,
+          "unit_price": 0.5066666666666667,
+          "currency": 0.96,
+          "delivery_date": 0.6066666666666667,
+          "payment_terms": 0.9333333333333333,
+          "is_urgent": 0.8866666666666667,
+          "contact_phone": 0.7533333333333333
+        },
+        "hallucination_rate": {
+          "customer_name": 0.5,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.12837837837837837,
+          "product_model": 0.0,
+          "quantity": 0.014705882352941176,
+          "unit_price": 0.7849462365591398,
+          "currency": 0.0,
+          "delivery_date": 0.12686567164179105,
+          "payment_terms": 0.02654867256637168,
+          "is_urgent": 0.03333333333333333,
+          "contact_phone": 0.24305555555555555
+        },
+        "enum_confusion": {
+          "payment_terms": {
+            "30%定金+70%尾款 -> 30%定金+余款发货前结清": 3,
+            "货到付款 -> None": 2,
+            "款到发货 -> 货到付款": 2,
+            "货到付款 -> 货到验收后付款": 1,
+            "款到发货 -> None": 1,
+            "30%定金+70%尾款 -> 30%定金+70%见提单付款": 1
+          },
+          "currency": {
+            "USD -> CNY": 4,
+            "EUR -> CNY": 2
+          }
+        },
+        "by_template_family": {
+          "phone_transcript": {
+            "n": 58,
+            "schema_valid_rate": 0.9310344827586207,
+            "exact_match_rate": 0.1724137931034483,
+            "avg_field_acc": 0.8237547892720307
+          },
+          "quote_reply": {
+            "n": 92,
+            "schema_valid_rate": 0.9239130434782609,
+            "exact_match_rate": 0.16304347826086957,
+            "avg_field_acc": 0.8321256038647343
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 11
+        }
+      }
+    },
+    "verified": {
+      "plain_objects": 150,
+      "strict_hits": 26,
+      "strict_field_errors": {
+        "contact_phone": 60,
+        "currency": 6,
+        "customer_name": 23,
+        "delivery_date": 41,
+        "is_urgent": 17,
+        "payment_terms": 10,
+        "quantity": 2,
+        "unit_price": 74
+      },
+      "normalized_hits": 31,
+      "gold_nulls": 132,
+      "false_fills": 1,
+      "strict_by_family": {
+        "phone_transcript": {
+          "hits": 10,
+          "n": 58
+        },
+        "quote_reply": {
+          "hits": 16,
+          "n": 92
+        }
+      },
+      "normalized_metrics": {
+        "n": 150,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.9266666666666666,
+        "exact_match_rate": 0.20666666666666667,
+        "field_acc": {
+          "customer_name": 0.8466666666666667,
+          "product_model": 1.0,
+          "quantity": 0.9866666666666667,
+          "unit_price": 0.5066666666666667,
+          "currency": 0.96,
+          "delivery_date": 0.7266666666666667,
+          "payment_terms": 0.9333333333333333,
+          "is_urgent": 0.8866666666666667,
+          "contact_phone": 0.7533333333333333
+        },
+        "hallucination_rate": {
+          "customer_name": 0.5,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.12837837837837837,
+          "product_model": 0.0,
+          "quantity": 0.014705882352941176,
+          "unit_price": 0.7849462365591398,
+          "currency": 0.0,
+          "delivery_date": 0.12686567164179105,
+          "payment_terms": 0.02654867256637168,
+          "is_urgent": 0.03333333333333333,
+          "contact_phone": 0.24305555555555555
+        },
+        "enum_confusion": {
+          "payment_terms": {
+            "30%定金+70%尾款 -> 30%定金+余款发货前结清": 3,
+            "货到付款 -> None": 2,
+            "款到发货 -> 货到付款": 2,
+            "货到付款 -> 货到验收后付款": 1,
+            "款到发货 -> None": 1,
+            "30%定金+70%尾款 -> 30%定金+70%见提单付款": 1
+          },
+          "currency": {
+            "USD -> CNY": 4,
+            "EUR -> CNY": 2
+          }
+        },
+        "by_template_family": {
+          "phone_transcript": {
+            "n": 58,
+            "schema_valid_rate": 0.9310344827586207,
+            "exact_match_rate": 0.20689655172413793,
+            "avg_field_acc": 0.8295019157088122
+          },
+          "quote_reply": {
+            "n": 92,
+            "schema_valid_rate": 0.9239130434782609,
+            "exact_match_rate": 0.20652173913043478,
+            "avg_field_acc": 0.8538647342995169
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 11
+        }
+      }
+    },
+    "changed": [
+      0,
+      2,
+      11,
+      13,
+      17,
+      23,
+      26,
+      53,
+      57,
+      63,
+      73,
+      77,
+      91,
+      107,
+      115,
+      122,
+      135,
+      139,
+      141,
+      144
+    ],
+    "fixed": [
+      2,
+      23,
+      91,
+      107,
+      141
+    ],
+    "regressed": [],
+    "n": 150
+  },
+  "qlora_test_ood": {
+    "raw": {
+      "plain_objects": 150,
+      "strict_hits": 139,
+      "strict_field_errors": {
+        "customer_name": 1,
+        "delivery_date": 10
+      },
+      "normalized_hits": 139,
+      "gold_nulls": 132,
+      "false_fills": 0,
+      "strict_by_family": {
+        "phone_transcript": {
+          "hits": 53,
+          "n": 58
+        },
+        "quote_reply": {
+          "hits": 86,
+          "n": 92
+        }
+      },
+      "normalized_metrics": {
+        "n": 150,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "exact_match_rate": 0.9266666666666666,
+        "field_acc": {
+          "customer_name": 0.9933333333333333,
+          "product_model": 1.0,
+          "quantity": 1.0,
+          "unit_price": 1.0,
+          "currency": 1.0,
+          "delivery_date": 0.9333333333333333,
+          "payment_terms": 1.0,
+          "is_urgent": 1.0,
+          "contact_phone": 1.0
+        },
+        "hallucination_rate": {
+          "customer_name": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.006756756756756757,
+          "product_model": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "currency": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "is_urgent": 0.0,
+          "contact_phone": 0.0
+        },
+        "enum_confusion": {},
+        "by_template_family": {
+          "phone_transcript": {
+            "n": 58,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.9137931034482759,
+            "avg_field_acc": 0.9904214559386972
+          },
+          "quote_reply": {
+            "n": 92,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.9347826086956522,
+            "avg_field_acc": 0.9927536231884058
+          }
+        },
+        "schema_error_examples": {}
+      }
+    },
+    "verified": {
+      "plain_objects": 150,
+      "strict_hits": 144,
+      "strict_field_errors": {
+        "customer_name": 1,
+        "delivery_date": 5
+      },
+      "normalized_hits": 144,
+      "gold_nulls": 132,
+      "false_fills": 0,
+      "strict_by_family": {
+        "phone_transcript": {
+          "hits": 54,
+          "n": 58
+        },
+        "quote_reply": {
+          "hits": 90,
+          "n": 92
+        }
+      },
+      "normalized_metrics": {
+        "n": 150,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "exact_match_rate": 0.96,
+        "field_acc": {
+          "customer_name": 0.9933333333333333,
+          "product_model": 1.0,
+          "quantity": 1.0,
+          "unit_price": 1.0,
+          "currency": 1.0,
+          "delivery_date": 0.9666666666666667,
+          "payment_terms": 1.0,
+          "is_urgent": 1.0,
+          "contact_phone": 1.0
+        },
+        "hallucination_rate": {
+          "customer_name": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.006756756756756757,
+          "product_model": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "currency": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "is_urgent": 0.0,
+          "contact_phone": 0.0
+        },
+        "enum_confusion": {},
+        "by_template_family": {
+          "phone_transcript": {
+            "n": 58,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.9310344827586207,
+            "avg_field_acc": 0.9923371647509579
+          },
+          "quote_reply": {
+            "n": 92,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.9782608695652174,
+            "avg_field_acc": 0.9975845410628018
+          }
+        },
+        "schema_error_examples": {}
+      }
+    },
+    "changed": [
+      17,
+      91,
+      97,
+      107,
+      139
+    ],
+    "fixed": [
+      17,
+      91,
+      97,
+      107,
+      139
+    ],
+    "regressed": [],
+    "n": 150
+  },
+  "paired_test_ood": {
+    "gained": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      19,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      61,
+      63,
+      64,
+      65,
+      66,
+      67,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      84,
+      85,
+      86,
+      88,
+      89,
+      90,
+      94,
+      95,
+      96,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      109,
+      111,
+      112,
+      113,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      125,
+      127,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      138,
+      140,
+      141,
+      142,
+      144,
+      149
+    ],
+    "lost": []
+  },
+  "base_challenge": {
+    "raw": {
+      "plain_objects": 100,
+      "strict_hits": 50,
+      "strict_field_errors": {
+        "delivery_date": 23,
+        "is_urgent": 25,
+        "unit_price": 25
+      },
+      "normalized_hits": 50,
+      "gold_nulls": 325,
+      "false_fills": 0,
+      "strict_by_family": {
+        "calendar": {
+          "hits": 0,
+          "n": 25
+        },
+        "history": {
+          "hits": 25,
+          "n": 25
+        },
+        "revision": {
+          "hits": 25,
+          "n": 25
+        },
+        "table": {
+          "hits": 0,
+          "n": 25
+        }
+      },
+      "normalized_metrics": {
+        "n": 100,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.75,
+        "exact_match_rate": 0.5,
+        "field_acc": {
+          "customer_name": 1.0,
+          "product_model": 1.0,
+          "quantity": 1.0,
+          "unit_price": 0.75,
+          "currency": 1.0,
+          "delivery_date": 0.77,
+          "payment_terms": 1.0,
+          "is_urgent": 0.75,
+          "contact_phone": 1.0
+        },
+        "hallucination_rate": {
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.0,
+          "product_model": 0.0,
+          "quantity": 0.0,
+          "unit_price": 1.0,
+          "currency": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "is_urgent": 0.25
+        },
+        "enum_confusion": {},
+        "by_template_family": {
+          "calendar": {
+            "n": 25,
+            "schema_valid_rate": 0.0,
+            "exact_match_rate": 0.0,
+            "avg_field_acc": 0.7866666666666667
+          },
+          "history": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 1.0,
+            "avg_field_acc": 1.0
+          },
+          "revision": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 1.0,
+            "avg_field_acc": 1.0
+          },
+          "table": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.0,
+            "avg_field_acc": 0.8888888888888888
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 22,
+          "2 validation errors for InquiryRecord": 3
+        }
+      }
+    },
+    "verified": {
+      "plain_objects": 100,
+      "strict_hits": 50,
+      "strict_field_errors": {
+        "delivery_date": 23,
+        "is_urgent": 25,
+        "unit_price": 25
+      },
+      "normalized_hits": 50,
+      "gold_nulls": 325,
+      "false_fills": 0,
+      "strict_by_family": {
+        "calendar": {
+          "hits": 0,
+          "n": 25
+        },
+        "history": {
+          "hits": 25,
+          "n": 25
+        },
+        "revision": {
+          "hits": 25,
+          "n": 25
+        },
+        "table": {
+          "hits": 0,
+          "n": 25
+        }
+      },
+      "normalized_metrics": {
+        "n": 100,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.75,
+        "exact_match_rate": 0.5,
+        "field_acc": {
+          "customer_name": 1.0,
+          "product_model": 1.0,
+          "quantity": 1.0,
+          "unit_price": 0.75,
+          "currency": 1.0,
+          "delivery_date": 0.77,
+          "payment_terms": 1.0,
+          "is_urgent": 0.75,
+          "contact_phone": 1.0
+        },
+        "hallucination_rate": {
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.0,
+          "product_model": 0.0,
+          "quantity": 0.0,
+          "unit_price": 1.0,
+          "currency": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "is_urgent": 0.25
+        },
+        "enum_confusion": {},
+        "by_template_family": {
+          "calendar": {
+            "n": 25,
+            "schema_valid_rate": 0.0,
+            "exact_match_rate": 0.0,
+            "avg_field_acc": 0.7866666666666667
+          },
+          "history": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 1.0,
+            "avg_field_acc": 1.0
+          },
+          "revision": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 1.0,
+            "avg_field_acc": 1.0
+          },
+          "table": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.0,
+            "avg_field_acc": 0.8888888888888888
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 22,
+          "2 validation errors for InquiryRecord": 3
+        }
+      }
+    },
+    "changed": [],
+    "fixed": [],
+    "regressed": [],
+    "n": 100
+  },
+  "qlora_challenge": {
+    "raw": {
+      "plain_objects": 100,
+      "strict_hits": 67,
+      "strict_field_errors": {
+        "delivery_date": 8,
+        "unit_price": 25
+      },
+      "normalized_hits": 67,
+      "gold_nulls": 325,
+      "false_fills": 25,
+      "strict_by_family": {
+        "calendar": {
+          "hits": 17,
+          "n": 25
+        },
+        "history": {
+          "hits": 0,
+          "n": 25
+        },
+        "revision": {
+          "hits": 25,
+          "n": 25
+        },
+        "table": {
+          "hits": 25,
+          "n": 25
+        }
+      },
+      "normalized_metrics": {
+        "n": 100,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.99,
+        "exact_match_rate": 0.67,
+        "field_acc": {
+          "customer_name": 1.0,
+          "product_model": 1.0,
+          "quantity": 1.0,
+          "unit_price": 0.75,
+          "currency": 1.0,
+          "delivery_date": 0.92,
+          "payment_terms": 1.0,
+          "is_urgent": 1.0,
+          "contact_phone": 1.0
+        },
+        "hallucination_rate": {
+          "quantity": 0.0,
+          "unit_price": 0.3333333333333333,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.0,
+          "product_model": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "currency": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "is_urgent": 0.0
+        },
+        "enum_confusion": {},
+        "by_template_family": {
+          "calendar": {
+            "n": 25,
+            "schema_valid_rate": 0.96,
+            "exact_match_rate": 0.68,
+            "avg_field_acc": 0.9644444444444444
+          },
+          "history": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.0,
+            "avg_field_acc": 0.8888888888888888
+          },
+          "revision": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 1.0,
+            "avg_field_acc": 1.0
+          },
+          "table": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 1.0,
+            "avg_field_acc": 1.0
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 1
+        }
+      }
+    },
+    "verified": {
+      "plain_objects": 100,
+      "strict_hits": 67,
+      "strict_field_errors": {
+        "delivery_date": 8,
+        "unit_price": 25
+      },
+      "normalized_hits": 67,
+      "gold_nulls": 325,
+      "false_fills": 25,
+      "strict_by_family": {
+        "calendar": {
+          "hits": 17,
+          "n": 25
+        },
+        "history": {
+          "hits": 0,
+          "n": 25
+        },
+        "revision": {
+          "hits": 25,
+          "n": 25
+        },
+        "table": {
+          "hits": 25,
+          "n": 25
+        }
+      },
+      "normalized_metrics": {
+        "n": 100,
+        "json_valid_rate": 1.0,
+        "schema_valid_rate": 0.99,
+        "exact_match_rate": 0.67,
+        "field_acc": {
+          "customer_name": 1.0,
+          "product_model": 1.0,
+          "quantity": 1.0,
+          "unit_price": 0.75,
+          "currency": 1.0,
+          "delivery_date": 0.92,
+          "payment_terms": 1.0,
+          "is_urgent": 1.0,
+          "contact_phone": 1.0
+        },
+        "hallucination_rate": {
+          "quantity": 0.0,
+          "unit_price": 0.3333333333333333,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "contact_phone": 0.0
+        },
+        "omission_rate": {
+          "customer_name": 0.0,
+          "product_model": 0.0,
+          "quantity": 0.0,
+          "unit_price": 0.0,
+          "currency": 0.0,
+          "delivery_date": 0.0,
+          "payment_terms": 0.0,
+          "is_urgent": 0.0
+        },
+        "enum_confusion": {},
+        "by_template_family": {
+          "calendar": {
+            "n": 25,
+            "schema_valid_rate": 0.96,
+            "exact_match_rate": 0.68,
+            "avg_field_acc": 0.9644444444444444
+          },
+          "history": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 0.0,
+            "avg_field_acc": 0.8888888888888888
+          },
+          "revision": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 1.0,
+            "avg_field_acc": 1.0
+          },
+          "table": {
+            "n": 25,
+            "schema_valid_rate": 1.0,
+            "exact_match_rate": 1.0,
+            "avg_field_acc": 1.0
+          }
+        },
+        "schema_error_examples": {
+          "1 validation error for InquiryRecord": 1
+        }
+      }
+    },
+    "changed": [],
+    "fixed": [],
+    "regressed": [],
+    "n": 100
+  },
+  "paired_challenge": {
+    "gained": [
+      2,
+      5,
+      6,
+      9,
+      10,
+      13,
+      14,
+      18,
+      21,
+      22,
+      26,
+      29,
+      30,
+      33,
+      34,
+      37,
+      38,
+      41,
+      42,
+      46,
+      49,
+      50,
+      53,
+      54,
+      58,
+      61,
+      62,
+      66,
+      69,
+      70,
+      73,
+      74,
+      78,
+      81,
+      82,
+      86,
+      89,
+      90,
+      93,
+      94,
+      97,
+      98
+    ],
+    "lost": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39,
+      43,
+      47,
+      51,
+      55,
+      59,
+      63,
+      67,
+      71,
+      75,
+      79,
+      83,
+      87,
+      91,
+      95,
+      99
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "setup": {
+    "variant": "qlora",
+    "split": "test_ood",
+    "batch_size": 4,
+    "dataset_sha256_lf": "bb398b18ae16623559ea4609adf3aec658d224aa3a06d61ff4269769fd2db35c",
+    "adapter_sha256": "df469cad33fb7a544201bf95a1f3ee420d6666502806f4d8c31b7922e5f6fb36",
+    "decoding": {
+      "do_sample": false,
+      "num_beams": 1,
+      "max_new_tokens": 256
+    },
+    "quantization": "NF4, double quantization, BF16 compute",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "n": 150
+  },
+  "start_utc": "2026-12-15T21:41:57.424424+00:00",
+  "elapsed_seconds": 953.37,
+  "peak_allocated_bytes": 6655757824,
+  "raw_sha256_lf": "72fc1e9b9b3b9f06718da650555ab49959904d3d37bec3e5a00f2e99ccb34be6"
+}

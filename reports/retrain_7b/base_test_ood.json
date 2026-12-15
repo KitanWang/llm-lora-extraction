@@ -1,0 +1,21 @@
+{
+  "setup": {
+    "variant": "base",
+    "split": "test_ood",
+    "batch_size": 4,
+    "dataset_sha256_lf": "bb398b18ae16623559ea4609adf3aec658d224aa3a06d61ff4269769fd2db35c",
+    "adapter_sha256": null,
+    "decoding": {
+      "do_sample": false,
+      "num_beams": 1,
+      "max_new_tokens": 256
+    },
+    "quantization": "NF4, double quantization, BF16 compute",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "n": 150
+  },
+  "start_utc": "2026-12-15T21:04:22.010769+00:00",
+  "elapsed_seconds": 668.765,
+  "peak_allocated_bytes": 6209339392,
+  "raw_sha256_lf": "677689f4dea32cf3ab9bb4d038eec987e83c2d1282fbaa92cfa60ac54a3f324a"
+}

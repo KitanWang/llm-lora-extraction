@@ -1,5 +1,8 @@
 # 采购询价抽取复核 | Procurement extraction audit
 
+> 历史预测回放。修复数据后重新训练及生成的结果见[新报告](retrain_7b/README.md)。
+> Archived replay. See the [fresh 7B experiment](retrain_7b/README.md) for new predictions.
+
 2026-12-15 · Qwen2.5-Instruct · [原始训练日志](train_metrics_7b-qlora.json) · [逐条改动和错误索引](replay.json) · [独立检查](checks.json)
 
 ## 哪些结果来自微调 | Model and pipeline results

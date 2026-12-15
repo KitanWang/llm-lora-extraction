@@ -29,6 +29,7 @@ data/*.parquet
 
 # 报告：图片产物按需提交，日志不入库
 reports/*.log
+reports/retrain_7b/*.partial
 *.log
 
 # 编辑器 / 系统

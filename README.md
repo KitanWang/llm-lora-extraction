@@ -2,11 +2,13 @@
 
 输入一段询价，提取九个字段。项目包含指令数据构建、单卡微调、逐条评测和可选的原文校验。
 
-**2026 年 12 月复核** · [中英报告与复现步骤](reports/REPLAY.md) · [逐条回放](reports/replay.json) · [独立规则检查](reports/checks.json)
+**2026-12-16 · 修复数据后重新训练 7B** · [中英报告和复现步骤](reports/retrain_7b/README.md) · [训练记录](reports/retrain_7b/training.json) · [逐组指标](reports/retrain_7b/metrics.json)
 
-同一批 350 条合成询价，7B 基座有 68 条九项全部正确，微调后为 323 条。针对数量换算和相对交期加入校验后，回放旧预测有 337 条全对。规则修正 15 条，按历史标签新增 1 条错误。新版数据修复了 47 条数量表述，尚未据此重新训练 7B。
+在单张 RTX 5060 Laptop 8 GB 上，用 1,590 条合成询价微调 Qwen2.5-7B-Instruct 两轮，PyTorch 峰值显存分配量为 7.113 GiB。比较同一批 350 条合成测试样本，原始 JSON 九项全对的从 **63 条增至 330 条**。用原文重算交期后，微调模型再多答对 8 条。另设的 100 条挑战题中，微调后答对 67 条，25 条旧订单引用都出现了单价误填。
 
-The model extracts nine fields from Chinese procurement inquiries. On 350 synthetic examples, the original 7B adapter got 323 records right. Source checks raised this to 337 in a retrospective replay. [Reproduce the audit](reports/REPLAY.md) without model weights. The rules were informed by prior errors. Production accuracy remains unknown.
+On the same 350 synthetic inquiries, raw nine-field accuracy rose from **18.0% to 94.3%** with a fresh 7B QLoRA adapter. On a separate four-template challenge it rose from 50/100 to 67/100, with regressions on every historical quotation. Production accuracy remains unknown. Run `python scripts/check_7b_results.py` to audit all 900 saved answers without packages, a GPU or weights.
+
+[历史回放 / Previous replay](reports/REPLAY.md) · 第 2、7 节保留旧实验背景。本次重训环境、耗时和严格评分以[新报告](reports/retrain_7b/README.md)为准。
 
 ## 1. 任务定义
 
@@ -42,7 +44,7 @@ The model extracts nine fields from Chinese procurement inquiries. On 350 synthe
 
 ---
 
-## 2. 硬件与本机选型结论
+## 2. 早期 WSL 实验的硬件与选型记录
 
 本机实测（`venv/bin/python scripts/check_env.py` 可一键复现）：
 
@@ -115,7 +117,9 @@ venv/bin/python scripts/check_env.py
 
 ---
 
-## 4. 复现步骤
+## 4. 旧版对照流程
+
+本次 7B 对照使用本地 7B 分词器和单独的生成脚本，见[重训步骤](reports/retrain_7b/README.md)。下方命令适用于旧版流程。
 
 ```bash
 # 1) 合成 + 清洗 + 切分（默认 3000 条，产出 train/val/test_iid/test_ood）
@@ -176,9 +180,7 @@ llm-lora-extraction/
 - 真实业务文本涉及客户隐私，无法公开；纯手工标注 1500 条的成本又太高。
 - 采用**模板化合成 + 槽位随机**：先定义 6 个文本模板族（正式邮件 / 微信聊天 /
   编号列表 / 电话记录 / 邮件回复 / 无格式混排），再往槽位里填随机值。
-- **干扰项是刻意注入的**，且每种干扰都对应一个真实业务陷阱（见第 1 节表格）。
-  这不是"造难题"，而是让字段级准确率这个指标真的有区分度——如果不放干扰项，
-  基座模型也能拿到 90%+，微调的收益就看不出来了。
+- 加入上批订单、第三方公司、传真和报价有效期，观察模型能否区分当前采购需求和干扰信息。
 - 可空字段按设定比例注入缺失，使得**幻觉率**成为可测量指标：
   模型必须学会说"不知道"，而不是编一个看起来合理的值。
 
@@ -188,11 +190,11 @@ llm-lora-extraction/
 
 1. **同骨架泄漏**：同一模板骨架的样本被分到训练集和测试集两边，
    测试集本质上是"训练集见过的句式"，指标虚高。
-   → 用 `skeleton_key`（子句模板 id 组合）做**分组切分**，同一骨架绝不跨集。
+   → 用 `skeleton_key`（子句模板 id 组合）隔离同类测试与训练、验证数据。训练与验证之间允许共享骨架。
 2. **测不出泛化**：随机切分无法回答"换个说法还能不能抽对"。
    → 单独留出 **2 个模板族（电话记录、邮件回复）完全不进训练集**作为 OOD 测试集。
 
-结果就是报告里那张「IID vs OOD」的表——**掉多少，就是泛化差距**。
+留出文体优先取长文本，单凭两组分差无法分离文体和长度的影响。
 
 ### 6.3 训练：手写 label mask 而不是直接用 SFTTrainer
 
